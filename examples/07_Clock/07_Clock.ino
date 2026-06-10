@@ -7,7 +7,8 @@ static const uint16_t screenWidth  = 160;
 static const uint16_t screenHeight = 160;
 
 static lv_disp_draw_buf_t draw_buf;
-static lv_color_t buf[screenWidth * screenHeight / 2];
+// Use full buffer to prevent ghosting artifacts with rotated images
+static lv_color_t buf[screenWidth * screenHeight];
 
 #if LV_USE_LOG != 0
 void my_print(const char *buf)
@@ -45,7 +46,7 @@ void setup()
   lv_log_register_print_cb(my_print);
 #endif
 
-  lv_disp_draw_buf_init(&draw_buf, buf, NULL, screenWidth * screenHeight / 2);
+  lv_disp_draw_buf_init(&draw_buf, buf, NULL, screenWidth * screenHeight);
 
   static lv_disp_drv_t disp_drv;
   lv_disp_drv_init(&disp_drv);
@@ -53,6 +54,8 @@ void setup()
   disp_drv.ver_res = screenHeight;
   disp_drv.flush_cb = lv_disp_flush;
   disp_drv.draw_buf = &draw_buf;
+  disp_drv.full_refresh = 1;  // Force full screen refresh to prevent ghosting
+  disp_drv.direct_mode = 0;   // Disable direct mode for safer drawing
   lv_disp_drv_register(&disp_drv);
 
   ui_init();
@@ -62,5 +65,13 @@ void setup()
 void loop()
 {
   lv_timer_handler();
-  delay(1);
+  
+  // Force screen invalidation every few frames to prevent ghosting
+  static uint32_t counter = 0;
+  counter++;
+  if (counter % 2 == 0) {  // Invalidate every 2 frames
+    lv_obj_invalidate(lv_scr_act());
+  }
+  
+  delay(5);
 }

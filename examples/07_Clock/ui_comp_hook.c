@@ -3,3 +3,12 @@
 // LVGL version: 8.3.11
 // Project name: Test_Clock
 
+// Custom hook to prevent ghosting artifacts during image rotation
+// The rotating hand images need proper invalidation to prevent trails
+
+#include "ui.h"
+
+void _ui_comp_hook_init(void) {
+    // Custom initialization hook - called by SquareLine Studio components
+}
+

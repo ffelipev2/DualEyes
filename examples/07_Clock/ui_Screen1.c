@@ -91,6 +91,8 @@ void ui_Screen1_screen_init(void)
 {
     ui_Screen1 = lv_obj_create(NULL);
     lv_obj_clear_flag(ui_Screen1, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
+    lv_obj_set_style_bg_color(ui_Screen1, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_Screen1, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_Image12 = lv_img_create(ui_Screen1);
     lv_img_set_src(ui_Image12, &ui_img_ac_png);
@@ -99,13 +101,13 @@ void ui_Screen1_screen_init(void)
     lv_obj_set_align(ui_Image12, LV_ALIGN_CENTER);
     lv_obj_add_flag(ui_Image12, LV_OBJ_FLAG_ADV_HITTEST);     /// Flags
     lv_obj_clear_flag(ui_Image12, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
-    lv_obj_set_style_bg_img_opa(ui_Image12, 180, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_img_opa(ui_Image12, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_Image9 = lv_img_create(ui_Image12);
     lv_img_set_src(ui_Image9, &ui_img_c3_png);
     lv_obj_set_width(ui_Image9, LV_SIZE_CONTENT);   /// 10
     lv_obj_set_height(ui_Image9, LV_SIZE_CONTENT);    /// 58
-    lv_obj_set_x(ui_Image9, -1);
+    lv_obj_set_x(ui_Image9, 0);
     lv_obj_set_y(ui_Image9, -5);
     lv_obj_set_align(ui_Image9, LV_ALIGN_CENTER);
     lv_obj_add_flag(ui_Image9, LV_OBJ_FLAG_ADV_HITTEST);     /// Flags
@@ -115,7 +117,7 @@ void ui_Screen1_screen_init(void)
     lv_img_set_src(ui_Image6, &ui_img_b3_png);
     lv_obj_set_width(ui_Image6, LV_SIZE_CONTENT);   /// 5
     lv_obj_set_height(ui_Image6, LV_SIZE_CONTENT);    /// 44
-    lv_obj_set_x(ui_Image6, -1);
+    lv_obj_set_x(ui_Image6, 0);
     lv_obj_set_y(ui_Image6, -3);
     lv_obj_set_align(ui_Image6, LV_ALIGN_CENTER);
     lv_obj_add_flag(ui_Image6, LV_OBJ_FLAG_ADV_HITTEST);     /// Flags
@@ -125,7 +127,7 @@ void ui_Screen1_screen_init(void)
     lv_img_set_src(ui_Image15, &ui_img_a1_png);
     lv_obj_set_width(ui_Image15, LV_SIZE_CONTENT);   /// 8
     lv_obj_set_height(ui_Image15, LV_SIZE_CONTENT);    /// 100
-    lv_obj_set_x(ui_Image15, -1);
+    lv_obj_set_x(ui_Image15, 0);
     lv_obj_set_y(ui_Image15, 1);
     lv_obj_set_align(ui_Image15, LV_ALIGN_CENTER);
     lv_obj_add_flag(ui_Image15, LV_OBJ_FLAG_ADV_HITTEST);     /// Flags

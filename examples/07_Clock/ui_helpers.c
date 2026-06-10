@@ -207,6 +207,8 @@ void _ui_anim_callback_set_image_angle(lv_anim_t * a, int32_t v)
 
     ui_anim_user_data_t * usr = (ui_anim_user_data_t *)a->user_data;
     lv_img_set_angle(usr->target, v);
+    // Invalidate the area to force complete redraw and prevent ghosting
+    lv_obj_invalidate(usr->target);
 
 }
 
